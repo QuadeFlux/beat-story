@@ -1,0 +1,72 @@
+{
+  "title": "repeat 节奏骨架",
+  "note": "约 35 秒，任何音乐：同一件事重复三次、每次在音乐收住处停住、回来时落空；第四次换做法，高潮揭晓。hold 自动找音乐变空的地方，hit 找回来的重音。占位全部换成你的故事。三问写在这里。",
+  "fps": 60,
+  "music": {"seconds": 34.8, "anchor": {"cue": "reveal"}, "end_cue": "black", "tail": 0.5},
+  "cast": {
+    "A": {"name": "甲", "hair": "short", "accent": "#66dafa", "cuff": ["#66dafa"], "facing": 1, "scale": 1.4, "arm": [142, 134], "body": "#101a31", "rim": "#b6e7fe"},
+    "B": {"name": "乙", "hair": "bun", "accent": "#ff7762", "cuff": ["#ff7762"], "facing": -1, "scale": 1.35, "arm": [138, 130], "body": "#1d1830", "rim": "#ffd9a0"}
+  },
+  "cues": [
+    {"id": "open", "pos": 0, "action": "第1次：交代谁、在哪、想要什么（三次重复共用这个构图）"},
+    {"id": "try1", "pos": 0.122, "action": "第1次尝试，动作准备"},
+    {"id": "hold1", "pos": 0.175, "role": "hold", "action": "音乐收：停住、欲言又止"},
+    {"id": "hit1", "pos": 0.201, "role": "impact", "action": "音乐回来：第1次落空，动作落下", "fx": [["tap", 0, 4]]},
+    {"id": "two", "pos": 0.24, "action": "第2次：同样的局面，加码"},
+    {"id": "hold2", "pos": 0.384, "role": "hold", "action": "音乐收"},
+    {"id": "hit2", "pos": 0.41, "role": "impact", "action": "音乐回来：第2次落空", "fx": [["tap", 0, 4]]},
+    {"id": "three", "pos": 0.449, "action": "第3次：误会最深，误判字幕放这里"},
+    {"id": "hold3", "pos": 0.593, "role": "hold", "action": "音乐收：误判关键词出现"},
+    {"id": "hit3", "pos": 0.619, "role": "impact", "action": "音乐回来：第3次落空", "fx": [["tap", 0, 4]]},
+    {"id": "four", "pos": 0.646, "role": "motion", "action": "第4次：换一种做法（换装、换道具、换地点）", "fx": [["swish", 0, 4]]},
+    {"id": "hold4", "pos": 0.803, "role": "hold", "action": "音乐收：揭晓前最后的停顿"},
+    {"id": "reveal", "pos": 0.829, "role": "impact", "action": "揭晓：一个动作翻转前三次的含义", "fx": [["thud", 0, 5]]},
+    {"id": "react", "pos": 0.874, "role": "action", "action": "反应", "fx": [["swish", 0, 3, {"pitch": 0.7}]]},
+    {"id": "callback", "pos": 0.927, "role": "cut", "action": "回收：回到开场构图，只换一个东西", "fx": [["tap", 0, 4]]},
+    {"id": "black", "pos": 0.986, "role": "cut", "action": "切黑"}
+  ],
+  "shots": [
+    {"id": "s1", "from": "open", "set": "plain", "stamp": "第一次", "note": "第1次（占位）",
+     "colors": ["#3a4058", "#23273a"],
+     "cam": [["open", [960, 560, 1.0]], ["hit1", [960, 560, 1.05]]],
+     "actors": [
+       {"who": "A", "pose": "standing", "at": "plain.left", "gaze": [["open", [900, 200]], ["hit1", "B.head"]]},
+       {"who": "B", "pose": "standing", "at": "plain.right", "gaze": "A.head", "lean": [["open", 0], ["hold1-14", 0], ["hold1", -24], ["hit1", -24], ["hit1+16", 0]]}]},
+    {"id": "s2", "from": "two", "like": "s1", "stamp": "第二次", "note": "第2次（占位）",
+     "cam": [["two", [960, 540, 1.15]], ["hit2", [960, 540, 1.2]]],
+     "actors": [
+       {"who": "A", "gaze": [["two", [900, 200]], ["hit2", "B.head"]]},
+       {"who": "B", "lean": [["two", 0], ["hold2-14", 0], ["hold2", -28], ["hit2", -28], ["hit2+16", 0]]}]},
+    {"id": "s3", "from": "three", "like": "s1", "stamp": "第三次", "note": "第3次，误会最深（占位）",
+     "cam": [["three", [960, 520, 1.3]], ["hit3", [960, 520, 1.38]]],
+     "actors": [
+       {"who": "A", "gaze": [["three", [900, 200]], ["hold3", "B.head"]], "tilt": [["three", 0], ["hold3", -0.15]]},
+       {"who": "B", "lean": [["three", 0], ["hold3-14", 0], ["hold3", -30], ["hit3", -30], ["hit3+16", 0]]}]},
+    {"id": "s4", "from": "four", "like": "s1", "stamp": "第四次", "note": "第4次准备：换一种做法（占位）",
+     "colors": ["#4a3a58", "#2a2238"],
+     "cam": [["four", [960, 560, 1.0]], ["hold4", [960, 540, 1.12]]],
+     "actors": [
+       {"who": "A", "lean": [["four", 0], ["hold4", 14]], "gaze": "B.head"},
+       {"who": "B", "lean": [["four", 0], ["hold4-14", 0], ["hold4", -20]]}]},
+    {"id": "s5", "from": "reveal", "like": "s4", "stamp": null, "note": "揭晓：线索道具标 clue（占位）",
+     "cam": [["reveal", [1120, 500, 1.6]], ["react", [1120, 500, 1.68]]],
+     "actors": [{"who": "B", "lean": -10, "hands": [[["reveal", "B.rest"], ["reveal+10", "B.chest+[-70,-60]"]]]}],
+     "props": [{"type": "sign", "id": "clue", "held_by": "B", "grip": [0, -20], "text": "线索", "size": 40, "clue": true}],
+     "fx": [{"type": "flash", "at": "reveal"}]},
+    {"id": "s6", "from": "react", "like": "s5", "note": "反应（占位）",
+     "cam": [["react", [600, 480, 1.8]], ["callback", [600, 480, 1.9]]],
+     "actors": [{"who": "A", "lean": [["react", 14], ["react+16", -6]], "tilt": [["react", 0], ["react+10", 0.2]]}],
+     "props": [{"id": "clue", "visible": false}],
+     "fx": [{"type": "sweat", "who": "A", "from": "react+10", "to": "callback"}]},
+    {"id": "s7", "from": "callback", "like": "s1", "stamp": "之后", "note": "回到开场构图，只换一个东西（占位）",
+     "cam": [["callback", [960, 560, 1.0]], ["black", [960, 560, 1.05]]],
+     "actors": [
+       {"who": "B", "lean": 0},
+       {"who": "A", "lean": [["callback", 0], ["black-60", 0], ["black-40", 20]]}]}
+  ],
+  "captions": [
+    {"from": "hold3-80", "hit": "hold3", "to": "hit3", "text": "（误判：一句内心话）", "key": "内心话）", "reveal": true, "color": "red"},
+    {"from": "reveal+6", "to": "react", "text": "（揭晓：一句台词）"},
+    {"from": "callback+10", "hit": "black-60", "to": "black", "text": "（结尾：反差一句）", "key": "反差一句）", "reveal": true, "color": "gold"}
+  ]
+}

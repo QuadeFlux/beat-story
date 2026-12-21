@@ -1,0 +1,53 @@
+{
+  "title": "build-drop 节奏骨架",
+  "note": "约 20 秒，任何音乐：一件事随鼓点一次次发生、越来越密（落物、敲击、堆积）→ 音乐收住，人停住 → 慢慢抬头 → 高潮进入时镜头猛然后拉，揭晓反转 → 反应切黑。hit 用 role impact 自动找重音，stop 用 hold 找音乐变空处。占位：plain 场景、箱子落下；换成你的 set、道具和人物。三问写在这里。",
+  "fps": 60,
+  "music": {"seconds": 20, "anchor": {"cue": "reveal"}, "end_cue": "black", "tail": 0.5},
+  "cast": {
+    "A": {"name": "甲", "hair": "short", "accent": "#66dafa", "cuff": ["#66dafa"], "facing": 1, "scale": 1.4, "arm": [142, 134], "body": "#101a31", "rim": "#b6e7fe"}
+  },
+  "cues": [
+    {"id": "open", "pos": 0, "action": "交代：人物在做一件日常的事"},
+    {"id": "hit1", "pos": 0.16, "role": "impact", "sound": "book", "action": "第 1 次：东西落下（动作在重音上接触）"},
+    {"id": "hit2", "pos": 0.28, "role": "impact", "sound": "book", "action": "第 2 次"},
+    {"id": "hit3", "pos": 0.37, "role": "impact", "sound": "book", "min": 0.3, "action": "第 3 次：切特写"},
+    {"id": "hit4", "pos": 0.44, "role": "impact", "sound": "book", "min": 0.25, "action": "第 4 次：越来越密"},
+    {"id": "hit5", "pos": 0.5, "role": "impact", "sound": "book", "min": 0.22, "action": "第 5 次：切反应"},
+    {"id": "hit6", "pos": 0.55, "role": "impact", "sound": "books", "min": 0.2, "action": "第 6 次：最密"},
+    {"id": "stop", "pos": 0.61, "role": "hold", "min": 0.4, "action": "音乐收住：人停住、不动"},
+    {"id": "look", "pos": 0.67, "role": "motion", "action": "慢慢抬头（准备）"},
+    {"id": "reveal", "pos": 0.76, "role": "impact", "sound": "crash", "action": "高潮：镜头猛然后拉，揭晓反转"},
+    {"id": "react", "pos": 0.87, "action": "反应", "sound": "glance"},
+    {"id": "black", "pos": 0.97, "role": "cut", "action": "切黑"}
+  ],
+  "shots": [
+    {"id": "s1", "from": "open", "set": "plain", "note": "全景：人物和堆东西的位置（占位）",
+     "colors": ["#3a4058", "#23273a"],
+     "cam": [["open", [960, 600, 1.05]], ["hit3", [1000, 600, 1.12]]],
+     "actors": [{"who": "A", "pose": "standing", "at": "plain.left", "gaze": "b1.top", "hands": [["open", "A.rest"], ["hit1-8", "A.rest"], ["hit1", "A.chest+[40,-10]"], ["hit1+14", "A.rest"]]}],
+     "props": [
+       {"type": "box", "id": "b1", "at": [1250, 1006], "w": 190, "h": 80, "drop": "hit1"},
+       {"type": "box", "id": "b2", "at": "b1.top", "w": 170, "h": 80, "drop": "hit2"},
+       {"type": "box", "id": "b3", "at": "b2.top", "w": 180, "h": 80, "drop": "hit3"},
+       {"type": "box", "id": "b4", "at": "b3.top", "w": 160, "h": 80, "drop": "hit4"},
+       {"type": "box", "id": "b5", "at": "b4.top", "w": 175, "h": 80, "drop": "hit5"},
+       {"type": "box", "id": "b6", "at": "b5.top", "w": 165, "h": 80, "drop": "hit6"}]},
+    {"id": "s2", "from": "hit3", "like": "s1", "note": "特写：落点（占位）",
+     "cam": [["hit3", [1250, 820, 1.9]], ["hit5", [1250, 780, 2.0]]]},
+    {"id": "s3", "from": "hit5", "like": "s1", "note": "反应：人越来越慌（占位）",
+     "cam": [["hit5", [760, 520, 1.7]], ["stop", [760, 520, 1.85]]],
+     "actors": [{"who": "A", "lean": [["hit5", 0], ["hit6", 14]], "tilt": [["hit5", 0], ["hit6", 0.1]]}]},
+    {"id": "s4", "from": "stop", "like": "s1", "note": "收住：脸部特写，停一下再慢慢抬头（占位）",
+     "cam": [["stop", [700, 360, 2.4]], ["reveal", [700, 340, 2.5]]],
+     "actors": [{"who": "A", "lean": 14, "tilt": [["stop", 0.1], ["look", 0.1], ["look+40", -0.22]]}]},
+    {"id": "s5", "from": "reveal", "like": "s1", "note": "高潮：猛然后拉到全景，揭晓（占位：线索道具标 clue）",
+     "cam": [["reveal", [760, 380, 2.4], "out"], ["reveal+18", [960, 560, 1.0]], ["black", [960, 560, 1.03]]],
+     "actors": [{"who": "A", "tilt": -0.22, "drop": [["react", 0], ["react+16", 24]]}],
+     "props": [{"type": "sign", "id": "clue", "at": [1250, 300], "text": "反转（占位）", "size": 44, "clue": true, "visible": "reveal+12"}],
+     "fx": [{"type": "flash", "at": "reveal"}, {"type": "shake", "from": "reveal", "len": 14, "amp": 10}]}
+  ],
+  "captions": [
+    {"from": "hit2", "to": "hit5", "text": "（开头：一句内心话）"},
+    {"from": "reveal+10", "hit": "react", "to": "black", "text": "（结尾：反差一句）", "key": "反差一句）", "reveal": true, "color": "gold"}
+  ]
+}

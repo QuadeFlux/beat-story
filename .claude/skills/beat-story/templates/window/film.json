@@ -1,0 +1,27 @@
+{
+  "title": "玻璃上的黑点",
+  "fps": 60,
+  "music": {"seconds": 10, "anchor": {"cue": "fly"}, "end_cue": "black", "tail": 0.28},
+  "cast": {
+    "A": {"name": "店员", "hair": "short", "accent": "#6cf1f0", "cuff": ["#5ed7df", "#f5e4af"], "facing": -1, "scale": 1.4, "arm": [142, 134], "body": "#0b1731", "rim": "#bcd9f3", "hand": 13}
+  },
+  "motion": {"hits": {"fly": 0.68}, "lens": 0.62, "cycles": {"rag": {"kind": "wipe", "at": [673, 365], "span": 211, "lift": 29, "marks": ["open", "more", "rest"], "rate": [1, 2], "db": 2.2}}},
+  "cues": [
+    {"id": "open", "pos": 0, "action": "窗上有个黑点"},
+    {"id": "more", "pos": 0.3, "action": "使劲擦", "role": "motion"},
+    {"id": "rest", "pos": 0.58, "action": "停下来端详", "role": "hold", "min": 0.7},
+    {"id": "fly", "pos": 0.74, "role": "impact", "action": "黑点长翅膀飞走了", "sound": "whoosh", "min": 0.84},
+    {"id": "watch", "pos": 0.88, "action": "抬头", "min": 0.62},
+    {"id": "black", "pos": 0.966, "action": "切黑", "role": "cut", "min": 0.45}
+  ],
+  "captions": [
+    {"from": "open", "to": "more", "text": "这点污渍，怎么擦不掉？"},
+    {"from": "fly+6", "to": "black", "text": "它飞走了。"}
+  ],
+  "shots": [
+    {"id": "wipe", "set": "office", "chair": false, "variant": "dusk", "actors": [{"who": "A", "pose": "standing", "at": [913, 383], "gaze": "speck", "hands": ["rag", "A.rest"], "react": 1, "tilt": 0.11}], "props": [{"type": "shape", "id": "speck", "at": [["open", [674, 355], "hold"], ["fly", [674, 355]], ["fly+16", [603, 307]], ["fly+28", [651, 269]], ["fly+46", [482, 237]], ["fly+74", [290, 46]], ["fly+86", [146, -140]]], "items": [["circle", 0, 0, 15, "#18152a"], ["circle", -11, -7, 8, "#18152a"]], "layer": "back"}, {"type": "shape", "id": "wings", "at": "speck", "visible": "fly", "layer": "back", "items": [["poly", [[-5, 1], [-15, -26], [4, -37], [9, -15]], "#e7f7ff"], ["poly", [[2, 0], [22, -31], [34, -17], [12, 1]], "#dbecff"]]}, {"type": "shape", "id": "cloth", "held_by": "A", "items": [["rect", -57, -41, 103, 84, "#217376", 12], ["rect", -51, -36, 96, 71, "#6fe1cf", 10], ["line", [[-40, -24], [-40, 26]], 5, "#d9fff1"]]}], "cam": [["open", [747, 374, 1.76]], ["more", [765, 371, 2.04]]], "from": "open"},
+    {"id": "closer", "like": "wipe", "ok": ["frame"], "actors": [{"who": "A", "lean": 15}], "cam": [["more", [680, 349, 3.36]], ["rest", [676, 354, 3.74]]], "from": "more"},
+    {"id": "still", "like": "wipe", "actors": [{"who": "A", "hands": [[["rest", "rag"], ["rest+13", [768, 540]]], "A.rest"], "tilt": [["rest", 0], ["rest+19", 0.2]]}], "cam": [["rest", [776, 350, 2.08]], ["fly", [777, 360, 2.2]]], "from": "rest"},
+    {"id": "flight", "like": "still", "actors": [{"who": "A", "tilt": [["fly", 0.2], ["fly+26", -0.33]]}], "cam": [["fly", [777, 360, 2.2], "out"], ["fly+20", [763, 432, 1.35]]], "fx": [{"type": "burst", "at": "fly", "center": [674, 355], "r": 50, "len": 12}], "from": "fly"}
+  ]
+}

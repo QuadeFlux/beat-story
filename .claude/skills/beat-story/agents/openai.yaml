@@ -1,0 +1,4 @@
+interface:
+  display_name: "Beat Story · 故事卡点预演"
+  short_description: "先让故事、动作、运镜和拟音踩准音乐，再按创作者的设定打磨画面"
+  default_prompt: "请用 $beat-story 把我的故事和本地音乐做成简约二维有声预演，先检查动作、停顿和揭晓的节奏。"

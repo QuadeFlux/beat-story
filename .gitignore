@@ -1,0 +1,22 @@
+# local environment and outputs (never commit)
+.venv/
+__pycache__/
+*.pyc
+episodes/
+.claude/skills/beat-story/cache/
+music/*
+!music/README.txt
+*.mp4
+!examples/lights/lights.mp4
+.env
+.env.*
+*.pem
+*.key
+*.zip
+.cache/
+smoke-out/
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.ogg

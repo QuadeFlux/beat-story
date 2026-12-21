@@ -1,0 +1,43 @@
+{
+  "title": "空白模板",
+  "note": "最小可运行模板：咖啡馆两人，约 8 秒。改 cues、shots、captions 讲你的故事；组件见 ref/guide.md。",
+  "fps": 60,
+  "music": {"seconds": 8.3, "anchor": {"cue": "reveal"}, "end_cue": "black", "tail": 0.5},
+  "cast": {
+    "A": {"name": "阿哲", "hair": "short", "accent": "#66dafa", "cuff": ["#66dafa"], "facing": 1, "scale": 1.4, "arm": [142, 134], "body": "#101a31", "rim": "#b6e7fe"},
+    "B": {"name": "小林", "hair": "side", "accent": "#ff7762", "cuff": ["#ff7762"], "facing": -1, "scale": 1.35, "arm": [138, 130], "body": "#1d1830", "rim": "#ffd9a0"}
+  },
+  "cues": [
+    {"id": "open", "pos": 0, "action": "咖啡馆，小林低头看手机，阿哲看着她"},
+    {"id": "reach", "pos": 0.28, "role": "action", "action": "阿哲伸手想开口，又缩回"},
+    {"id": "push", "pos": 0.61, "role": "action", "action": "阿哲把咖啡推过去", "fx": [["slide", -10, 4, {"pan": 0.2}]]},
+    {"id": "reveal", "pos": 0.72, "role": "impact", "action": "整段进入：小林抬头，看见咖啡", "fx": [["tap", 0, 5, {"pitch": 1.2}]]},
+    {"id": "smile", "pos": 0.83, "role": "motion", "action": "两人对视", "fx": [["swish", 0, 3]]},
+    {"id": "black", "pos": 0.94, "role": "cut", "action": "切黑"}
+  ],
+  "shots": [
+    {"id": "s1", "from": "open", "set": "cafe", "variant": "day", "note": "全景：一个想开口，一个在看手机",
+     "cam": [["open", [960, 560, 1.0]], ["reveal", [960, 580, 1.12]]],
+     "actors": [
+       {"who": "A", "pose": "seated", "at": "cafe.left",
+        "lean": [["open", 10], ["reach", 10], ["reach+14", 34], ["reach+40", 12], ["push", 30]],
+        "tilt": [["open", 0.05], ["reach", 0.12]],
+        "gaze": "B.head",
+        "hands": [[["open", "A.rest"], ["reach", "A.rest"], ["reach+14", "A.chest+[90,-20]"], ["reach+40", "A.rest"], ["push-12", "cup+[-46,8]"]]]},
+       {"who": "B", "pose": "seated", "at": "cafe.right",
+        "lean": [["open", -10], ["reveal", -10], ["reveal+8", 6]],
+        "tilt": [["open", 0.3], ["reveal", 0.3], ["reveal+8", 0.02]],
+        "gaze": [["open", "phone"], ["reveal", "cup"], ["smile", "A.head"]],
+        "hands": ["B.read"]}],
+     "props": [
+       {"type": "cup", "at": [["open", "cafe.table_l"], ["push-10", "cafe.table_l"], ["push", "cafe.table_r"]], "steam": true},
+       {"type": "phone", "held_by": "B", "lit": true}]},
+    {"id": "s2", "from": "reveal", "like": "s1", "note": "落点：小林抬头看见咖啡，切近景",
+     "cam": [["reveal", [1060, 520, 1.6]], ["black", [1040, 520, 1.7]]],
+     "fx": [{"type": "flash", "at": "reveal"}]}
+  ],
+  "captions": [
+    {"from": "reach-10", "to": "push", "text": "想说的话，又咽了回去。", "role": "内心"},
+    {"from": "reveal+6", "hit": "smile", "to": "black", "text": "那就先请你喝一杯。", "key": "一杯。", "reveal": true, "color": "gold"}
+  ]
+}

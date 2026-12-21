@@ -1,0 +1,68 @@
+{
+  "title": "wait-reveal 节奏骨架",
+  "note": "约 19 秒，任何音乐（《伞》的结构）：触发 → 僵住 → 等待/时间跳跃 → 误判 → 更糟 → 面对 → 揭晓（这首歌最强的进入）→ 认出 → 回收。cue 写 pos + role，build 自动对拍。set、人物、道具、字幕是占位，换成你的故事。三问写在这里。",
+  "fps": 60,
+  "music": {"seconds": 18.7, "anchor": {"cue": "reveal"}, "end_cue": "black", "tail": 0.5},
+  "cast": {
+    "A": {"name": "甲", "hair": "short", "accent": "#66dafa", "cuff": ["#66dafa"], "facing": 1, "scale": 1.4, "arm": [142, 134], "body": "#101a31", "rim": "#b6e7fe"},
+    "B": {"name": "乙", "hair": "bun", "accent": "#ff7762", "cuff": ["#ff7762"], "facing": -1, "scale": 1.35, "arm": [138, 130], "body": "#1d1830", "rim": "#ffd9a0"}
+  },
+  "cues": [
+    {"id": "open", "pos": 0, "action": "日常：人物在做平常的事"},
+    {"id": "trigger", "pos": 0.098, "action": "触发：一条消息、一句话或一件东西", "fx": [["ping", 2, 6]]},
+    {"id": "cu", "pos": 0.123, "role": "cut", "action": "切特写：触发物"},
+    {"id": "freeze", "pos": 0.22, "role": "hold", "action": "反应：僵住"},
+    {"id": "wait", "pos": 0.341, "action": "等待／时间跳跃（同机位：日历、钟、天色、人越来越塌）", "fx": [["paper", 0, 5]]},
+    {"id": "doubt", "pos": 0.487, "action": "误判字幕的关键词落在这里"},
+    {"id": "worse", "pos": 0.512, "action": "更糟一步：关灯、深夜"},
+    {"id": "face", "pos": 0.584, "role": "cut", "action": "面对：走进决定性的场景", "fx": [["paper", 8, 4]]},
+    {"id": "dread", "pos": 0.682, "role": "hold", "action": "揭晓前：紧张特写（咽口水、冒汗）"},
+    {"id": "reveal", "pos": 0.779, "role": "impact", "action": "揭晓：一个动作翻转含义", "fx": [["swish", -7, 4], ["tap", 0, 4]]},
+    {"id": "realize", "pos": 0.815, "role": "motion", "action": "认出、泄气", "fx": [["swish", 0, 4, {"pitch": 0.6}]]},
+    {"id": "callback", "pos": 0.876, "role": "cut", "action": "回收：回到开场构图"},
+    {"id": "settle", "pos": 0.925, "action": "最后一个小动作（往后一靠、笑）", "fx": [["tap", 0, 5]]},
+    {"id": "black", "pos": 0.973, "role": "cut", "action": "切黑"}
+  ],
+  "shots": [
+    {"id": "s1", "from": "open", "set": "plain", "stamp": "周五", "note": "日常（占位）",
+     "colors": ["#3b3452", "#241f36"],
+     "cam": [["open", [960, 560, 1.0]], ["trigger", [960, 540, 1.08]]],
+     "actors": [{"who": "A", "pose": "standing", "at": "plain.center", "gaze": [["open", [1300, 700]], ["trigger", [1300, 760]]], "lean": [["open", 0], ["trigger-10", 0], ["trigger", 12]]}]},
+    {"id": "s2", "from": "cu", "set": "plain", "note": "触发物特写（占位）",
+     "colors": ["#202436", "#151827"],
+     "cam": [["cu", [960, 500, 1.2]], ["freeze", [960, 500, 1.26]]],
+     "props": [{"type": "sign", "id": "trigger", "at": [960, 500], "text": "（触发物）", "size": 64}]},
+    {"id": "s3", "from": "freeze", "like": "s1", "stamp": null, "note": "僵住（占位）",
+     "cam": [["freeze", [960, 470, 1.5]], ["wait", [960, 470, 1.58]]],
+     "actors": [{"who": "A", "lean": 12, "tilt": [["freeze", 0], ["freeze+12", 0.15]]}]},
+    {"id": "s4", "from": "wait", "set": "plain", "note": "时间跳跃，人越坐越塌（占位）",
+     "colors": ["#1d2036", "#121424"],
+     "stamp": [["wait", "第二天"], ["worse", "深夜"]],
+     "cam": [["wait", [960, 560, 1.0]], ["face", [960, 520, 1.15]]],
+     "actors": [{"who": "A", "pose": "standing", "at": "plain.center", "drop": [["wait", 0], ["face", 40]], "tilt": [["wait", 0.1], ["face", 0.3]], "gaze": [960, 900]}],
+     "fx": [{"type": "dim", "from": "worse", "to": "face", "value": 0.7}]},
+    {"id": "s5", "from": "face", "set": "plain", "floor": "#8c8478", "stamp": "周一", "note": "面对（占位）",
+     "colors": ["#d8dde4", "#b9c2cc"],
+     "cam": [["face", [960, 560, 1.0]], ["dread", [960, 560, 1.06]]],
+     "actors": [
+       {"who": "A", "pose": "standing", "at": "plain.left", "gaze": "B.head"},
+       {"who": "B", "pose": "standing", "at": "plain.right", "gaze": [["face", [1300, 900]], ["face+40", "A.head"]], "lean": [["face", 0], ["face+60", -30], ["dread", -30]]}]},
+    {"id": "s6", "from": "dread", "like": "s5", "stamp": null, "note": "紧张特写（占位）",
+     "cam": [["dread", [640, 470, 1.9]], ["reveal", [640, 470, 2.0]]],
+     "fx": [{"type": "sweat", "who": "A", "from": "dread+10", "to": "reveal"}]},
+    {"id": "s7", "from": "reveal", "like": "s5", "stamp": null, "note": "揭晓：线索道具标 clue（占位）",
+     "cam": [["reveal", [960, 520, 1.3]], ["callback", [960, 520, 1.36]]],
+     "actors": [
+       {"who": "A", "drop": [["realize", 0], ["realize+16", 24]]},
+       {"who": "B", "lean": [["reveal", -30], ["reveal+10", -10]], "gaze": "A.head", "hands": [[["reveal", "B.rest"], ["reveal+10", "B.chest+[-90,-30]"]]]}],
+     "props": [{"type": "sign", "id": "clue", "held_by": "B", "grip": [0, -20], "text": "线索", "size": 40, "clue": true}],
+     "fx": [{"type": "flash", "at": "reveal"}]},
+    {"id": "s8", "from": "callback", "like": "s1", "stamp": "之后", "note": "回到开场构图，只换一个东西（占位）",
+     "cam": [["callback", [960, 560, 1.0]], ["black", [960, 560, 1.05]]],
+     "actors": [{"who": "A", "lean": [["callback", 0], ["settle", 0], ["settle+16", -16]], "gaze": [1300, 600]}]}
+  ],
+  "captions": [
+    {"from": "doubt-47", "hit": "doubt", "to": "doubt+105", "text": "（误判：一句内心话）", "key": "内心话）", "reveal": true, "color": "red"},
+    {"from": "reveal+10", "hit": "realize", "to": "callback", "text": "（揭晓：一句台词）", "key": "台词）", "reveal": true, "color": "gold"}
+  ]
+}

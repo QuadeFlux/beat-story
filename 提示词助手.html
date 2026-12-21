@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beat Story · 提示词助手</title>
+<style>
+:root{color-scheme:dark;--gold:#ffda91;--ink:#f6f6fa;--sub:#b8c8db;--bg:#0e1626;--panel:#18263d;--line:#344861;--mint:#91e2d1}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1180px;padding:clamp(18px,4vw,52px);background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header,.row,nav,.brand{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between}
+.brand{font-size:15px;letter-spacing:2px;color:var(--gold);font-weight:750}
+header small{color:var(--mint)}
+h1{font-size:clamp(26px,3vw,38px);margin:20px 0 6px;line-height:1.3}
+h2{font-size:19px;margin:0}p{margin:6px 0 16px;color:var(--sub)}
+small,output{font-size:14px;line-height:1.6;color:var(--sub)}
+nav{margin:24px 0 18px;border-bottom:1px solid var(--line);gap:clamp(10px,3vw,32px)}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #48607c;background:#101c30;border-radius:9px;padding:9px 12px}
+button,summary,select{cursor:pointer}
+button{background:#223754;font-size:14px;font-weight:600}
+button:not(:disabled):hover{border-color:var(--gold)}
+button:disabled{opacity:.48;cursor:not-allowed}
+nav button{background:none;border:0;border-radius:0;border-bottom:3px solid transparent;padding:6px 2px 12px;font-size:clamp(14px,1.6vw,16px);color:var(--sub)}
+nav button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+main{display:grid;grid-template-columns:1fr 1.06fr;gap:20px;align-items:start}
+section{border:1px solid var(--line);background:var(--panel);padding:clamp(16px,2vw,26px);border-radius:16px;min-width:0}
+label{display:block;margin:0 0 14px;font-weight:600}
+label small{font-weight:400}
+textarea,select,input{display:block;margin-top:6px;width:100%;font-weight:400}
+textarea{resize:vertical;line-height:1.7}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+::placeholder{color:#90a5be}
+[aria-invalid=true]{border-color:#ffab9d}
+.error{color:#ffb8af;display:block}
+fieldset{margin:16px 0 0;padding:0;border:none;min-width:0}
+fieldset label{margin:10px 0 0}
+#hint, #musicError{display:block;margin-top:6px}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+summary{font-size:15px;color:var(--gold)}
+details[open] summary{margin-bottom:12px}
+#preview{position:sticky;top:14px}
+#result{margin:16px 0 8px;font-size:15px;overflow-wrap:anywhere;min-height:260px;height:clamp(340px,54vh,600px);padding:16px}
+#copy{color:#192338;background:var(--gold);border-color:var(--gold);font-size:15px}
+#status{color:var(--mint);display:block}
+#demo p{margin:10px 0 0}
+#demo b{color:var(--gold)}
+footer{margin-top:18px;color:var(--sub);font-size:14px}
+@media(max-width:790px){main{grid-template-columns:1fr}#preview{position:static}#result{height:350px}nav{justify-content:space-between}.brand{letter-spacing:1px}header small{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="32" height="26" viewBox="0 0 32 26" aria-hidden="true"><path d="M2 11v4m7-10v16m7-19v22m7-17v12m7-9v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>BEAT STORY</div>
+<small>3.0.0　·　离线使用</small>
+</header>
+<h1>提示词助手</h1>
+<p>在 Codex 或 Claude Code 中打开解压后的项目根目录，把这里生成的提示词复制过去。</p>
+<noscript>请在浏览器中启用 JavaScript，或打开同目录的提示词模板.md。</noscript>
+<nav aria-label="选择任务">
+<button data-kind="new" aria-pressed="true">用自己的故事</button>
+<button data-kind="demo" aria-pressed="false">先跑内置示例</button>
+<button data-kind="edit" aria-pressed="false">修改上一版</button>
+</nav>
+<main>
+<section aria-label="创作选项">
+<div id="fresh">
+<label>你的故事 <small>　填一句创意，或粘贴完整剧本</small>
+<textarea id="story" rows="5" placeholder="办公室里的人都想准点下班，却没人敢先走。"></textarea></label>
+<div class="row"><button id="example">试填办公室故事</button><button id="clear">清空重填</button></div>
+</div>
+<div id="demo" hidden>
+<h2>《写不完的作业》</h2>
+<p>学生以为只剩最后一页，作业却一本本从天上掉下来。镜头拉开，原来是妈妈在往下扔。</p>
+<p><b>20 秒　·　16:9　·　有声预演</b></p>
+<p>这个示例已有故事和镜头，适合第一次检查安装和渲染。无需填表，直接复制提示词即可。</p>
+<p>可以把音乐放进 music/。没有自备音乐时，编程助手会按提示词在本地生成练习曲《Paper Rain》。</p>
+</div>
+<div id="revision" hidden>
+<label>工程、版本或成片时间 <small>选填</small><input id="where" placeholder="例如 office 的 v01，第 9.2 秒"></label>
+<label>希望怎么改<textarea id="change" rows="3" placeholder="先让实习生愣半拍，再慢慢回头。"></textarea></label>
+<label>特别想保留的部分 <small>选填</small><input id="lock" placeholder="合电脑的节奏和字幕时间"></label>
+<div class="row"><button id="sampleEdit">试填返修示例</button><button id="clearEdit">清空返修</button></div>
+</div>
+<fieldset id="musicBox">
+<label>音乐编排
+<select id="arrange" aria-describedby="hint">
+<option value="keep" hidden disabled>沿用原版</option>
+<option value="auto" selected>自动选段</option>
+<option value="anchor">指定高潮</option>
+<option value="start">指定起点</option>
+</select></label>
+<small id="hint"></small>
+<div id="timeRow" hidden>
+<label><span id="timeLabel"></span><input id="seconds" type="text" inputmode="decimal" autocomplete="off" aria-describedby="sourceHint musicError"></label>
+<small id="sourceHint">从原曲开头算。1 分 31.634 秒填 91.634。</small>
+<small id="musicError" class="error" role="alert"></small>
+</div>
+<label id="songRow">音乐文件名 <small>选填</small><input id="song" placeholder="例如 my-song.flac"></label>
+<small id="songHint">把有权使用的音频放进 music/ 文件夹。只有一首时可留空。</small>
+</fieldset>
+<div id="customize">
+<details><summary>更多选项 · 时长、人物、字幕和交付方式</summary>
+<label>成片时长（秒）<input id="duration" inputmode="decimal" value="20" aria-describedby="durationError"></label>
+<small id="durationError" class="error" role="alert"></small>
+<label>必须保留的画面或结局 <small>选填</small><input id="ending" placeholder="例如实习生身后的空椅子"></label>
+<label>人物和画风 <small>选填</small><input id="cast" placeholder="默认简约二维人物，可写服装、发型等"></label>
+<label>字幕<select id="subs"><option value="story">中文叙事字幕 · 踩点入场</option><option value="scene">只保留场景里的文字</option><option value="none">不加字幕</option></select></label>
+<label>想先拿到什么<select id="mode"><option value="preview">有声预演</option><option value="stills">三张关键构图</option><option value="full">完整视频 · 1080p</option><option value="plan">只写分镜</option></select></label>
+<small>默认横屏 16:9。复杂动作和特殊画风可能需要额外绘制。</small>
+</details>
+</div>
+</section>
+<section id="preview">
+<div class="row"><h2><label for="result" style="margin:0">生成的提示词</label></h2><button id="copy" disabled>复制提示词</button></div>
+<textarea readonly id="result" spellcheck="false"></textarea>
+<output id="status" role="status"></output>
+<small id="info">第一版先看故事和节奏，确认之后再精修。</small>
+</section>
+</main>
+<footer>本页只生成文字，不读取本地音乐，不上传输入内容。请在编程助手里打开包含 README.md、requirements.txt 和 .claude 的文件夹。</footer>
+<script>
+const copy = {
+  "skill": "请读取并遵循当前项目的 .claude/skills/beat-story/SKILL.md。",
+  "env": "检查运行环境，优先复用项目虚拟环境。缺少 Python 依赖时，在项目虚拟环境里按 requirements.txt 安装。",
+  "demo": "用内置的 homework 模板新建工程，做一条 20 秒、16:9 的《写不完的作业》有声预演。\n优先用我放在 music/ 里的本地音乐，有多首就先让我选。\n没有自备音乐时，用项目的 Python 运行 tests/gen_music.py music/demo，\n选用生成的 music/demo/paper-rain-92.wav。\n\n自动选取连续乐段，保留模板的故事、动作和中文叙事字幕，不加旁白。\n让书落桌、学生停笔和最后拉远揭晓跟着音乐走。",
+  "delivery": "请直接渲染，给我可播放的有声 MP4、关键帧拼图和卡点表。\n保留可编辑工程，等我确认故事和节奏后再精修。",
+  "task": "请新建工程，制作一条 20 秒、16:9 的原创无旁白二维动画。",
+  "music": "用我放在 music/ 里的本地音乐。找不到或有多首可选时，先问我。",
+  "auto": "请根据故事自动选择一段连续的音乐，把最精彩的剧情变化留给合适的重拍。",
+  "anchor": "把反转第一次出现在画面里的那一帧对准原曲第 50 秒。倒推起点，保持音乐连续，给结尾反应留时间。",
+  "start": "从原曲第 32 秒开始连续播放，按照这段音乐里的节奏安排动作和揭晓。",
+  "visual": "先用简约的二维人物，根据故事设计场景、分镜和动作。",
+  "rhythm": "让人物反应、道具、环境、运镜和拟音跟着音乐走，给停顿留出时间。",
+  "subs": "用中文叙事字幕把故事讲清楚，每句踩点出现。先让观众看到反转，再用字幕点题。",
+  "story": "[把这一行替换成你的一句话创意或完整剧本]",
+  "office": "到了下班时间，办公室里的人都在等别人先走。\n有人来回拖同一个文件夹，有人反复拿起又放下背包。\n实习生刚说完“那我先走了”，几台电脑接连合上。\n镜头拉开，办公室只剩还没迈出第一步的实习生。"
+}
+const el = id => document.getElementById(id)
+const value = id => el(id).value.trim()
+const number = id => value(id).normalize('NFKC')
+const valid = s => /^\d+(?:\.\d+)?$/.test(s) && Number.isFinite(Number(s))
+const lines = (...items) => items.filter(Boolean).join('\n')
+const blocks = (...items) => items.filter(Boolean).join('\n\n')
+const intro = lines(copy.skill,copy.env)
+let kind = 'new'
+const state = {new:{mode:'auto'},edit:{mode:'keep'}}
+const hints = {
+ keep:'保留现有选段和卡点。想换歌时，请先选一种新的编排方式。',
+ auto:'由助手根据剧情、动作和音乐起伏选择连续乐段。',
+ anchor:'指定揭晓的那一拍，向前倒推开头，给结尾的反应留出时间。',
+ start:'锁定起播时间，从后面的节奏里寻找合适的重音。'
+}
+function restore(){
+ for(const btn of document.querySelectorAll('[data-kind]'))
+  btn.setAttribute('aria-pressed',String(btn.dataset.kind===kind))
+ if(kind!=='demo'){
+  const s=state[kind], keep=el('arrange').options[0]
+  keep.hidden=keep.disabled=kind!=='edit'
+  el('arrange').value=s.mode
+  el('seconds').value=s[s.mode]||''
+  el('song').value=s.song||''
+ }
+ update()
+}
+function show(text,error=false){
+ el('copy').disabled=error
+ el('result').value=text
+ el('result').scrollTop=0
+ el('status').textContent=''
+}
+function update(){
+ const edit=kind==='edit', demo=kind==='demo', plan=!edit && value('mode')==='plan'
+ const mode=value('arrange'), keep=edit && mode==='keep'
+ el('revision').hidden=!edit
+ el('demo').hidden=!demo
+ el('fresh').hidden=el('customize').hidden=kind!=='new'
+ el('musicBox').hidden=demo||plan
+ el('info').textContent=demo?'已有故事和分镜，可以直接复制试跑。':edit?'修改时保留旧版。新对话请写明工程和版本。':plan?'只写分镜时可以先不放音乐。':'音乐位置按原曲计时。先预演，再决定要不要精修。'
+ if(demo)return show(blocks(intro,copy.demo,copy.delivery))
+ const manual=!plan && (mode==='anchor'||mode==='start')
+ const t=number('seconds'), d=number('duration')||'20'
+ el('timeRow').hidden=!manual
+ el('seconds').disabled=!manual
+ el('songRow').hidden=el('songHint').hidden=keep
+ el('songHint').textContent=edit?'换歌时填入 music/ 里的新文件名。留空会用原歌重新排拍。':'把有权使用的音频放进 music/ 文件夹。只有一首时可留空。'
+ el('hint').textContent=hints[mode]
+ el('timeLabel').textContent=mode==='anchor'?'原曲高潮时间（秒）':'原曲起播时间（秒）'
+ el('seconds').placeholder=mode==='anchor'?'例如 50 或 91.634':'例如 32 或 0'
+ const timeErr=manual && (!valid(t)|| (mode==='anchor'&&Number(t)===0))?
+  (mode==='anchor'?'请填写大于 0 的原曲秒数。':'请填写从 0 起的原曲秒数。'):''
+ const durErr=!edit && (!valid(d)||Number(d)<2||Number(d)>900)?'请在更多选项里填写 2 到 900 之间的秒数。':''
+ for(const [id,err,label] of [['seconds',timeErr,'musicError'],['duration',durErr,'durationError']]){
+  el(id).setAttribute('aria-invalid',String(!!err))
+  el(label).textContent=err
+ }
+ if(timeErr||durErr)return show(timeErr||durErr,true)
+ const song=value('song')
+ const music={auto:copy.auto,anchor:copy.anchor.replace('50 秒',t+' 秒'),
+  start:copy.start.replace('32 秒',t+' 秒'),keep:'沿用原版音乐选段和卡点。'}[mode]
+ if(edit){
+  if(!value('change')&&keep)return show('写下希望怎么改，或试填返修示例。',true)
+  const arrangement=keep?music:lines(song?'换成 music/ 里的「'+song+'」，找不到请先问我。':'用原歌重新排拍。',
+   '解除上一版的起点和高潮限制。',music)
+  return show(blocks(copy.skill,'请从'+(value('where')||'当前版本')+'开始修改，保留旧版。',
+   value('change')||'只调整音乐编排，保留故事、人物和画风。',arrangement,
+   value('lock')?'特别保留'+value('lock')+'。':'',
+   '仅修改指定内容。如与保留项冲突，请先说明。另存新版，给我有声预演、改动处的关键帧和卡点表。'))
+ }
+ if(!value('story'))return show('填入一句故事，或点击“试填办公室故事”。',true)
+ const style=value('cast')?'人物与画风按以下要求设计。\n'+value('cast'):copy.visual
+ const subs={story:copy.subs,scene:'只保留场景内的标牌、消息和必要文字，不叠加叙事字幕。',none:'不加字幕。'}[value('subs')]
+ const task=copy.task.replace('20 秒',d+' 秒')
+ const story=lines('【故事】',value('story'),value('ending')?'必须保留的画面或结局\n'+value('ending'):'')
+ if(plan)return show(blocks(copy.skill,'请为一条 '+d+' 秒、16:9 的原创无旁白二维动画写分镜。',story,style,
+  subs,'只给我镜头顺序、动作、文字和声音安排。标出最适合留给重拍的动作，等有了音乐再定具体时间。不渲染。'))
+ const selection=song?'使用 music/ 里的「'+song+'」，找不到请先问我。':copy.music
+ const output={preview:copy.delivery,stills:'只渲染交代关系、关键动作和结果揭晓三张静帧，暂不制作视频。',
+  full:'请直接完成 1920×1080、60 fps 的有声 MP4，检查画面和声音，交付关键帧、卡点表和可编辑工程。'}[value('mode')]
+ const heading=value('mode')==='preview'?'【第一版】':'【制作要求】'
+ show(blocks(intro,task,story,lines('【音乐】',selection,music),lines(heading,style,copy.rhythm,subs),output))
+}
+for(const btn of document.querySelectorAll('[data-kind]'))btn.onclick=()=>{kind=btn.dataset.kind;restore()}
+el('arrange').onchange=()=>{state[kind].mode=value('arrange');restore()}
+el('seconds').oninput=()=>{state[kind][value('arrange')]=el('seconds').value;update()}
+el('song').oninput=()=>{state[kind].song=el('song').value;update()}
+for(const id of ['story','where','change','lock','ending','cast','duration','mode','subs'])
+ el(id).addEventListener('input',update)
+el('example').onclick=()=>{el('story').value=copy.office;el('story').scrollTop=0;update()}
+el('sampleEdit').onclick=()=>{
+ el('where').value='office 的 v01'
+ el('change').value='让实习生愣半拍，再回头看同事。'
+ el('lock').value='合电脑的节奏和字幕时间'
+ state.edit={mode:'keep'};restore()
+}
+el('clearEdit').onclick=()=>{
+ for(const id of ['where','change','lock'])el(id).value=''
+ state.edit={mode:'keep'};restore()
+}
+el('clear').onclick=()=>{
+ for(const id of ['story','ending','cast'])el(id).value=''
+ el('duration').value='20'
+ el('mode').value='preview'
+ el('subs').value='story'
+ state.new={mode:'auto'};restore()
+}
+el('copy').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(value('result'))
+  el('status').textContent='已复制，请粘贴到 Codex 或 Claude Code。'
+ }catch{
+  el('result').focus();el('result').select()
+  el('status').textContent='已选中提示词，请按 Ctrl+C 或 ⌘C，手机上请选择“复制”。'
+ }
+}
+restore()
+</script>
+</body>
+</html>
